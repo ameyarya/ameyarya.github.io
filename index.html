@@ -1,415 +1,294 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Amey Arya — Builder</title>
-<meta name="description" content="Amey Arya builds things: robots, gadgets, self-hosted tools, and software at scale at Snapchat.">
-<meta property="og:title" content="Amey Arya — Builder">
-<meta property="og:description" content="Robots, gadgets, self-hosted tools, and software at scale.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23ea580c'/><text x='50%' y='54%' text-anchor='middle' dominant-baseline='middle' font-family='system-ui' font-weight='700' font-size='28' fill='white'>A</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root {
-  --bg: #f5f5f4;
-  --tile: #ffffff;
-  --line: #e7e5e4;
-  --ink: #1c1917;
-  --muted: #6b645f;
-  --soft: #f5f5f4;
-  --invert-bg: #1c1917;
-  --invert-ink: #fafaf9;
-  --accent: #ea580c;
-  --accent-text: #c2410c;
-  --invert-accent: #fb923c;
-  --accent-soft: #ffedd5;
-  --accent-ink: #9a3412;
-  --radius: 22px;
-  --gap: 12px;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0c0a09; --tile: #1c1917; --line: #292524; --ink: #fafaf9; --muted: #a8a29e;
-    --soft: #292524; --invert-bg: #fafaf9; --invert-ink: #1c1917;
-    --accent: #fb923c; --accent-text: #fb923c; --invert-accent: #c2410c; --accent-soft: #431407; --accent-ink: #fed7aa;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0c0a09; --tile: #1c1917; --line: #292524; --ink: #fafaf9; --muted: #a8a29e;
-  --soft: #292524; --invert-bg: #fafaf9; --invert-ink: #1c1917;
-  --accent: #fb923c; --accent-text: #fb923c; --invert-accent: #c2410c; --accent-soft: #431407; --accent-ink: #fed7aa;
-}
-
-* { box-sizing: border-box; margin: 0; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-body {
-  background: var(--bg); color: var(--ink);
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased;
-}
-a { color: inherit; text-decoration: none; }
-.mono { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 32px 16px 48px; }
-
-header.top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-.logo { font-weight: 800; letter-spacing: -0.03em; font-size: 18px; }
-.logo span { color: var(--accent-text); }
-.top nav { display: flex; gap: 6px; align-items: center; }
-.pill {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 7px 14px; border-radius: 999px;
-  border: 1px solid var(--line); background: var(--tile);
-  font-size: 13px; font-weight: 500; color: var(--ink); font-family: inherit;
-  cursor: pointer; transition: transform .15s, border-color .15s, background .15s;
-}
-.pill:hover { border-color: var(--muted); }
-.pill:active { transform: scale(.97); }
-.theme-btn { width: 34px; height: 34px; padding: 0; justify-content: center; }
-
-.bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(150px, auto); gap: var(--gap); }
-.tile {
-  background: var(--tile); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 22px; position: relative; overflow: hidden; display: flex; flex-direction: column;
-  transition: transform .25s cubic-bezier(.2,.8,.2,1), border-color .2s, opacity .25s;
-  opacity: 0; transform: translateY(12px);
-  animation: rise .6s cubic-bezier(.2,.8,.2,1) forwards;
-}
-.tile.hoverable:hover { transform: translateY(-3px); border-color: var(--muted); }
-@keyframes rise { to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .tile { animation: none; opacity: 1; transform: none; } }
-
-.span-2 { grid-column: span 2; } .span-4 { grid-column: span 4; } .row-2 { grid-row: span 2; }
-.eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.grow { flex: 1; }
-
-/* Hero */
-.hero h1 {
-  font-size: clamp(38px, 5.4vw, 60px); line-height: 1; letter-spacing: -0.045em; font-weight: 800;
-  margin: 18px 0 16px;
-}
-.hero h1 em { font-style: normal; color: var(--accent-text); }
-.hero p.lead { color: var(--muted); font-size: 16px; max-width: 40ch; }
-.hero p.lead b { color: var(--ink); font-weight: 600; }
-.hero .links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px; }
-.name { font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 10px; }
-.avatar { width: 34px; height: 34px; border-radius: 50%; background: #c2410c; color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
-
-/* Stat tiles */
-.stat { background: var(--invert-bg); color: var(--invert-ink); border-color: transparent; }
-.stat .big { font-size: 52px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
-.stat .eyebrow { color: inherit; opacity: .6; }
-.stat .cap { font-size: 13px; opacity: .7; margin-top: 6px; }
-.accent-tile { background: #c2410c; color: #fff; border-color: transparent; }
-.accent-tile .eyebrow { color: inherit; }
-
-/* Approach */
-.steps { list-style: none; padding: 0; margin-top: 14px; display: grid; gap: 10px; }
-.steps li { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; }
-.steps .n { font-size: 11px; color: var(--accent-text); padding-top: 3px; min-width: 18px; }
-.steps b { font-weight: 600; }
-.steps span.d { color: var(--muted); }
-
-/* Domains */
-.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-.chip { font-size: 12px; font-weight: 500; padding: 5px 10px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); }
-
-/* Section label + filter */
-.section-label { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 22px 4px 4px; }
-.section-label h2 { font-size: clamp(22px, 3vw, 28px); font-weight: 800; letter-spacing: -0.035em; }
-.section-label p { color: var(--muted); font-size: 14px; margin-top: 2px; }
-.filters { display: flex; gap: 6px; flex-wrap: wrap; }
-.filters .pill[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-
-/* Project tiles */
-.proj .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-.proj h3 { font-size: 19px; letter-spacing: -0.025em; font-weight: 700; margin-top: 14px; }
-.proj .ps { margin-top: 10px; display: grid; gap: 6px; font-size: 13.5px; }
-.proj .ps div { display: grid; grid-template-columns: 62px 1fr; gap: 8px; }
-.proj .ps .k { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
-.proj .ps .v { color: var(--muted); }
-.proj .ps .v.strong { color: var(--ink); }
-.proj .foot { margin-top: auto; padding-top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-.proj .stack { font-size: 11px; color: var(--muted); letter-spacing: .02em; }
-.proj .actions { display: flex; gap: 6px; }
-.proj .actions .pill { font-size: 12px; padding: 5px 11px; }
-.icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 20px; color: #fff; flex-shrink: 0; }
-.tag { font-size: 11px; font-weight: 600; padding: 4px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); white-space: nowrap; }
-.tile.hidden { display: none; }
-
-/* Work */
-.tl { list-style: none; padding: 0; margin-top: 14px; }
-.tl li { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); font-size: 14px; }
-.tl li:first-child { border-top: 0; }
-.tl .sub { color: var(--muted); font-size: 12.5px; }
-.tl .yr { color: var(--muted); font-size: 12px; white-space: nowrap; }
-
-/* Contact */
-.contact { background: var(--invert-bg); color: var(--invert-ink); border-color: transparent; flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.contact h3 { font-size: clamp(24px, 3.4vw, 36px); letter-spacing: -0.04em; font-weight: 800; line-height: 1.1; }
-.contact h3 em { font-style: normal; color: var(--invert-accent); }
-.contact .links { display: flex; gap: 8px; flex-wrap: wrap; }
-.contact .pill { background: transparent; border-color: color-mix(in srgb, var(--invert-ink) 30%, transparent); color: var(--invert-ink); }
-.contact .pill:hover { border-color: var(--invert-ink); }
-
-footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 28px; }
-
-@media (max-width: 900px) {
-  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .span-4 { grid-column: span 2; }
-}
-@media (max-width: 560px) {
-  .bento { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
-  .span-2, .span-4 { grid-column: span 1; }
-  .row-2 { grid-row: span 1; }
-  .tile { min-height: 130px; }
-  .top nav .hide-sm { display: none; }
-  .pill { min-height: 40px; padding: 9px 16px; }
-  .theme-btn { width: 40px; height: 40px; padding: 0; }
-  .proj .actions .pill { font-size: 13px; padding: 9px 14px; }
-  .filters { width: 100%; flex-wrap: nowrap; }
-  .filters .pill { flex: 1 1 auto; justify-content: center; padding: 9px 10px; }
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amey Arya — Engineer &amp; Builder</title>
+  <meta name="description" content="Explore Amey Arya’s robotics projects, pocket gadgets, and self-hosted apps. Senior software engineer at Snapchat, previously at LinkedIn.">
+  <meta property="og:title" content="Amey Arya — Engineer &amp; Builder">
+  <meta property="og:description" content="A home rover, a pocket speed reader, and other projects from my workbench.">
+  <link rel="icon" href="assets/cube.svg">
+  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    const root = document.documentElement;
+    root.classList.add('js');
+    try {
+      const saved = localStorage.getItem('theme');
+      if (['light', 'dark'].includes(saved)) root.dataset.theme = saved;
+    } catch {}
+  </script>
+  <script src="site.js" defer></script>
 </head>
-<body>
-<div class="wrap">
-
-  <header class="top">
-    <a href="#" class="logo">amey<span>.</span>builds</a>
-    <nav>
-      <a class="pill hide-sm" href="#builds">Builds</a>
-      <a class="pill hide-sm" href="#work">Work</a>
-      <button class="pill theme-btn" id="theme" aria-label="Toggle dark mode">◐</button>
+<body id="top">
+  <svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.25.8-.56v-2.2c-3.26.7-3.94-1.38-3.94-1.38-.54-1.35-1.31-1.7-1.31-1.7-1.06-.73.08-.72.08-.72 1.17.08 1.79 1.2 1.79 1.2 1.04 1.8 2.74 1.28 3.41.98.1-.76.41-1.28.74-1.58-2.6-.29-5.33-1.3-5.33-5.78 0-1.28.46-2.32 1.21-3.14-.12-.3-.52-1.49.12-3.1 0 0 .99-.32 3.23 1.2a11.2 11.2 0 0 1 5.87 0c2.24-1.52 3.22-1.2 3.22-1.2.64 1.61.24 2.8.12 3.1.76.82 1.21 1.86 1.21 3.14 0 4.49-2.74 5.48-5.35 5.77.42.36.79 1.08.79 2.18v3.21c0 .31.22.67.8.56A11.7 11.7 0 0 0 12 .6Z"/>
+    </symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2Zm1.5 8.4v10.2h3.1V9.4Zm1.55-5.1a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6Zm3.6 5.1v10.2h3.15v-5.05c0-1.6.48-2.52 1.95-2.52 1.4 0 1.62 1.1 1.62 2.6v4.97h3.15v-5.7c0-2.74-.59-4.75-3.71-4.75a3.46 3.46 0 0 0-3.16 1.73V9.4Z"/>
+    </symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></symbol>
+  </svg>
+  <header class="top wrap">
+    <a href="#top" class="logo"><img src="assets/cube.svg" width="31" height="33" alt="">amey.builds</a>
+    <nav aria-label="Portfolio">
+      <a href="#builds">Builds</a>
+      <a href="#work">Work</a>
+      <a href="#contact" class="contact-link">Contact</a>
+      <button id="theme" aria-label="Toggle dark mode">
+        <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
+        <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+      </button>
     </nav>
   </header>
-
-  <main class="bento">
-
-    <!-- Hero -->
-    <section class="tile hero span-2 row-2" style="animation-delay:0s">
-      <div class="name"><span class="avatar">A</span>Amey Arya</div>
-      <div class="grow"></div>
-      <h1>I build things that <em>solve real problems.</em></h1>
-      <p class="lead">Robots, gadgets, self-hosted tools, and apps — whatever the problem needs. By day I'm a senior engineer at <b>Snapchat</b>, after <b>LinkedIn</b>. The rest of the time I'm shipping hardware and software from my desk.</p>
-      <div class="links">
-        <a class="pill" href="#builds">See the builds ↓</a>
-        <a class="pill" href="https://github.com/ameyarya" target="_blank" rel="noopener">GitHub ↗</a>
-        <a class="pill" href="https://linkedin.com/in/ameyarya" target="_blank" rel="noopener">LinkedIn ↗</a>
+  <main>
+    <section class="hero wrap" aria-labelledby="name">
+      <div class="intro">
+        <p class="eyebrow">Engineer &amp; builder</p>
+        <h1 id="name">Amey Arya<span aria-hidden="true">.</span></h1>
+        <p class="lead">I build robots, gadgets, and software to solve everyday problems. I’m a senior engineer at <strong>Snapchat</strong>, previously at <strong>LinkedIn</strong>.</p>
+        <div class="links">
+          <a class="cta" href="#builds"><svg aria-hidden="true"><use href="#grid"/></svg>Explore builds</a>
+          <a class="social" aria-label="GitHub" href="https://github.com/ameyarya" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg></a>
+          <a class="social" aria-label="LinkedIn" href="https://linkedin.com/in/ameyarya" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#linkedin"/></svg></a>
+        </div>
       </div>
+      <figure>
+        <div class="render">
+          <img src="assets/rover.webp" alt="Concept render of an orange four-wheel rover with a front-mounted camera" width="1350" height="900" fetchpriority="high">
+          <svg class="leads" viewBox="0 0 600 400" aria-hidden="true">
+            <path d="M12 56H126L182 118M426 268 486 328H585"/>
+            <circle cx="182" cy="118" r="6"/><circle cx="426" cy="268" r="6"/>
+          </svg>
+          <span class="camera">ESP32-S3 camera</span><span class="drive">4WD chassis</span>
+        </div>
+        <figcaption>
+          <a href="#rover" id="featured" aria-haspopup="dialog">Autonomous home rover <svg aria-hidden="true"><use href="#plus"/></svg></a>
+        </figcaption>
+      </figure>
     </section>
 
-    <div class="tile stat" style="animation-delay:.05s">
-      <span class="eyebrow">Built</span>
-      <div class="grow"></div>
-      <div class="big">20+</div>
-      <div class="cap">projects, from firmware to full-stack</div>
-    </div>
-
-    <div class="tile accent-tile" style="animation-delay:.1s">
-      <span class="eyebrow">Industry</span>
-      <div class="grow"></div>
-      <div style="font-size:40px;font-weight:800;letter-spacing:-0.05em;line-height:1">7+ yrs</div>
-      <div style="font-size:13px;margin-top:6px">engineering at Snapchat, LinkedIn, TCS</div>
-    </div>
-
-    <div class="tile span-2" style="animation-delay:.15s">
-      <span class="eyebrow">How I work</span>
-      <ul class="steps">
-        <li><span class="n mono">01</span><div><b>Start with the annoyance.</b> <span class="d">Bad posture, bloated TVs, paid photo storage.</span></div></li>
-        <li><span class="n mono">02</span><div><b>Pick the right tool, not the familiar one.</b> <span class="d">A microcontroller, a model, or a web app.</span></div></li>
-        <li><span class="n mono">03</span><div><b>Ship it and live with it.</b> <span class="d">Then make it better.</span></div></li>
-      </ul>
-    </div>
-
-    <div class="tile span-4" style="animation-delay:.2s">
-      <span class="eyebrow">Things I work across</span>
-      <div class="chips">
-        <span class="chip">Robotics</span><span class="chip">Embedded and firmware</span><span class="chip">Computer vision</span>
-        <span class="chip">Machine learning</span><span class="chip">Self-hosting</span><span class="chip">Smart home</span>
-        <span class="chip">Mobile apps</span><span class="chip">Full-stack web</span><span class="chip">3D printing</span>
-        <span class="chip">Systems at scale</span>
+    <section id="builds" class="panel" aria-labelledby="builds-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="builds-title">Builds<sup aria-live="polite" id="count">11</sup></h2>
+          <div class="filters" role="group" aria-label="Filter builds">
+            <button class="pill" aria-pressed="true" data-f="all">All</button>
+            <button class="pill" aria-pressed="false" data-f="hardware">Hardware</button>
+            <button class="pill" aria-pressed="false" data-f="software">Software</button>
+            <button class="pill" aria-pressed="false" data-f="ai">AI</button>
+          </div>
+        </div>
+        <div class="bento">
+          <article class="proj tile card" data-cat="software">
+            <div class="media"><img src="assets/tv.webp" alt="" width="671" height="381" loading="lazy"></div>
+            <div class="ps">
+              <h3>Fire TV home hub</h3>
+              <p class="v">An ad-free Fire TV home screen with a remote that runs on my phone.</p>
+              <template>I wanted to control my TV without digging through ads or finding the remote. The launcher, photo viewer, and voice controls work over home Wi-Fi. I built and tested the setup on a Hisense TV running Fire OS 8.</template>
+            </div>
+            <div class="foot">
+              <span class="stack">Java · Android TV</span>
+              <div class="actions">
+                <a href="https://github.com/ameyarya/fire-tv-home-hub" target="_blank" rel="noopener" aria-label="Fire TV home hub on GitHub"><svg aria-hidden="true"><use href="#github"/></svg></a>
+                <button class="detail" aria-haspopup="dialog" aria-label="About Fire TV home hub"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+              </div>
+            </div>
+          </article>
+          <article class="proj tile card" data-cat="hardware">
+            <div class="media"><img src="assets/reader.webp" alt="" width="671" height="381" loading="lazy"></div>
+            <div class="ps">
+              <h3>Pocket speed reader</h3>
+              <p class="v">A pocket-sized reader that shows one word at a time on an M5StickS3.</p>
+              <template>I can send an EPUB from my phone over Wi-Fi, then read at 100 to 1,000 words per minute. One letter stays fixed in red as each word changes. The firmware pauses a little longer on tricky words and at the end of sentences.</template>
+            </div>
+            <div class="foot">
+              <span class="stack">C++ · ESP32</span>
+              <div class="actions">
+                <a href="https://github.com/ameyarya/speed-reader" target="_blank" rel="noopener" aria-label="Pocket speed reader on GitHub"><svg aria-hidden="true"><use href="#github"/></svg></a>
+                <button class="detail" aria-haspopup="dialog" aria-label="About Pocket speed reader"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+              </div>
+            </div>
+          </article>
+          <article class="proj tile card" data-cat="software ai">
+            <div class="media"><img src="assets/photos.webp" alt="" width="671" height="381" loading="lazy"></div>
+            <div class="ps">
+              <h3>Telegram photo vault</h3>
+              <p class="v">A local photo library with optional backups to a private Telegram channel.</p>
+              <template>I built this for a drive with 70,000 photos. The gallery runs on my Mac, where local models group faces and make photos searchable by what’s in them. Backups stay off unless I choose to enable them.</template>
+            </div>
+            <div class="foot">
+              <span class="stack">Python · macOS</span>
+              <div class="actions">
+                <a href="https://github.com/ameyarya/telegram-photo-vault" target="_blank" rel="noopener" aria-label="Telegram photo vault on GitHub"><svg aria-hidden="true"><use href="#github"/></svg></a>
+                <button class="detail" aria-haspopup="dialog" aria-label="About Telegram photo vault"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+              </div>
+            </div>
+          </article>
+          <article class="proj tile card" data-cat="hardware ai">
+            <div class="media"><img src="assets/mini-t.webp" alt="" width="671" height="381" loading="lazy"></div>
+            <div class="ps">
+              <h3>AI-driven Mini-T</h3>
+              <p class="v">A 3D-printed toy tank that uses a camera and a local model to navigate.</p>
+              <template>A vision-language model interprets a goal. A Python controller then handles small steering adjustments using the camera feed. In one approach test, that change cut model calls from 21 to one and the run from 346 seconds to 69.</template>
+            </div>
+            <div class="foot">
+              <span class="stack">Python · Vision</span>
+              <div class="actions">
+                <a href="https://github.com/ameyarya/ai-driven-mini-t" target="_blank" rel="noopener" aria-label="AI-driven Mini-T on GitHub"><svg aria-hidden="true"><use href="#github"/></svg></a>
+                <button class="detail" aria-haspopup="dialog" aria-label="About AI-driven Mini-T"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+              </div>
+            </div>
+          </article>
+          <article class="proj tile card" data-cat="ai software">
+            <div class="media"><img src="assets/posture.webp" alt="" width="671" height="381" loading="lazy"></div>
+            <div class="ps">
+              <h3>Posture Police</h3>
+              <p class="v">A webcam app that catches me slouching without sending video off my Mac.</p>
+              <template>A brief lean shouldn’t interrupt work. The app waits until I’ve been slouching for a full minute before it nudges me. It also tracks time at my desk and reminds me to stand up every half hour.</template>
+            </div>
+            <div class="foot">
+              <span class="stack">Python · macOS</span>
+              <div class="actions">
+                <a href="https://github.com/ameyarya/posture-police" target="_blank" rel="noopener" aria-label="Posture Police on GitHub"><svg aria-hidden="true"><use href="#github"/></svg></a>
+                <button class="detail" aria-haspopup="dialog" aria-label="About Posture Police"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+              </div>
+            </div>
+          </article>
+          <article class="proj tile card" data-cat="hardware">
+            <div class="media"><img src="assets/rangoli.webp" alt="" width="671" height="381" loading="lazy"></div>
+            <div class="ps">
+              <h3>Rangoli Gridfinity</h3>
+              <p class="v">Rangoli patterns designed around the modular Gridfinity storage system.</p>
+              <template>I used Gridfinity’s square modules as a starting point for rangoli. The project brings the repeating geometry of the patterns into a format I can make on a 3D printer.</template>
+            </div>
+            <div class="foot">
+              <span class="stack">CAD · 3D printing</span>
+              <div class="actions">
+                <a href="https://github.com/ameyarya/rangoli-gridfinity" target="_blank" rel="noopener" aria-label="Rangoli Gridfinity on GitHub"><svg aria-hidden="true"><use href="#github"/></svg></a>
+                <button class="detail" aria-haspopup="dialog" aria-label="About Rangoli Gridfinity"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+              </div>
+            </div>
+          </article>
+          <article class="proj tile row" data-cat="hardware ai" id="rover">
+            <div class="ps">
+              <h3>Autonomous home rover</h3>
+              <p class="v">A four-wheel rover I’m teaching to navigate my home.</p>
+              <template>An ESP32-S3 streams video over Wi-Fi to my Mac, which sends steering commands through a CyberBrick transmitter. A gyroscope helps the rover hold a line. In a road test, a requested 90° turn landed at 89.8°. Mapping and autonomous patrol are still in progress.</template>
+            </div>
+            <div class="foot">
+              <span class="stack">Python · ESP32</span>
+              <div class="actions">
+                <a href="https://github.com/ameyarya/autonomous-home-rover" target="_blank" rel="noopener" aria-label="Autonomous home rover on GitHub"><svg aria-hidden="true"><use href="#github"/></svg></a>
+                <button class="detail" aria-haspopup="dialog" aria-label="About Autonomous home rover"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+              </div>
+            </div>
+          </article>
+          <article class="proj tile row" data-cat="software">
+            <div class="ps">
+              <h3>Covey Town chat</h3>
+              <p class="v">Public and private chats based on where players stand on a 2D map.</p>
+              <template>People drift between conversations as they move around a room. For this multiplayer world, I worked on chat that uses proximity to connect nearby players, with private messages for one-on-one conversations.</template>
+            </div>
+            <div class="foot">
+              <span class="stack">TypeScript · Socket.io</span>
+              <div class="actions">
+                <a href="https://github.com/ameyarya/covey-town" target="_blank" rel="noopener" aria-label="Covey Town chat on GitHub"><svg aria-hidden="true"><use href="#github"/></svg></a>
+                <a href="https://hardcore-minsky-b004d2.netlify.app/" target="_blank" rel="noopener">Live</a>
+                <button class="detail" aria-haspopup="dialog" aria-label="About Covey Town chat"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+              </div>
+            </div>
+          </article>
+          <article class="proj tile row" data-cat="ai software">
+            <div class="ps">
+              <h3>Spam filter</h3>
+              <p class="v">A comparison of five classifiers for sorting email into spam and legitimate mail.</p>
+              <template>For a graduate AI course at Northeastern, I trained five models on features derived from the 3,000 most common words in a dataset of 1,000 emails. Naive Bayes performed best, reaching 97.69% accuracy.</template>
+            </div>
+            <div class="foot">
+              <span class="stack">Python · ML</span>
+              <div class="actions">
+                <a href="https://github.com/ameyarya/spam-filter" target="_blank" rel="noopener" aria-label="Spam filter on GitHub"><svg aria-hidden="true"><use href="#github"/></svg></a>
+                <button class="detail" aria-haspopup="dialog" aria-label="About Spam filter"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+              </div>
+            </div>
+          </article>
+          <article class="proj tile row" data-cat="software">
+            <div class="ps">
+              <h3>Medician</h3>
+              <p class="v">An Android app for finding nearby doctors and managing appointments.</p>
+              <template>I brought doctor search, appointment booking, chat, and medication reminders together in an Android app published on the Play Store. Patients could also look up prescriptions and medical reports.</template>
+            </div>
+            <div class="foot">
+              <span class="stack">Android · Firebase</span>
+              <div class="actions">
+                <a href="https://github.com/ameyarya/medician" target="_blank" rel="noopener" aria-label="Medician on GitHub"><svg aria-hidden="true"><use href="#github"/></svg></a>
+                <button class="detail" aria-haspopup="dialog" aria-label="About Medician"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+              </div>
+            </div>
+          </article>
+          <article class="proj tile row" data-cat="software">
+            <div class="ps">
+              <h3>Scout extension</h3>
+              <p class="v">A Chrome extension for checking deployments and routing bugs to the right team.</p>
+              <template>Engineers had to switch tools to identify deployments and report bugs. Scout brought deployment details, DOM highlighting, form autofill, and Jira routing into the browser. It won Best Tech Project at a hackathon.</template>
+            </div>
+            <div class="foot">
+              <span class="stack">JavaScript · Chrome</span>
+              <div class="actions">
+                <button class="detail" aria-haspopup="dialog" aria-label="About Scout extension"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
-    </div>
-
-    <!-- Builds -->
-    <div class="section-label" id="builds">
-      <div><h2>Builds</h2><p>Each one started as a problem I wanted gone.</p></div>
-      <div class="filters" role="group" aria-label="Filter builds">
-        <button class="pill" aria-pressed="true" data-f="all">All</button>
-        <button class="pill" aria-pressed="false" data-f="hardware">Hardware</button>
-        <button class="pill" aria-pressed="false" data-f="ai">AI</button>
-        <button class="pill" aria-pressed="false" data-f="software">Software</button>
+    </section>
+    <section class="wrap work" id="work" aria-labelledby="work-title">
+      <h2 id="work-title">Work</h2>
+      <div class="history">
+        <div>
+          <h3 class="eyebrow">Experience</h3>
+          <ul>
+            <li><div>Snapchat<p>Senior Software Engineer · Ads</p></div><span>2025 – Present</span></li>
+            <li><div>LinkedIn<p>Senior Software Engineer · Flagship app, frameworks, and observability</p></div><span>2022 – 2025</span></li>
+            <li><div>Tata Consultancy Services<p>Software Engineer</p></div><span>2016 – 2019</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="eyebrow">Education</h3>
+          <ul>
+            <li><div>Northeastern University<p>M.S. Computer Science · Boston</p></div><span>2019 – 2021</span></li>
+            <li><div>Samrat Ashok Technological Institute<p>B.E. Computer Science · India</p></div><span>2011 – 2015</span></li>
+          </ul>
+        </div>
       </div>
-    </div>
-
-    <article class="tile proj span-2 hoverable" data-cat="hardware ai" style="animation-delay:.25s">
-      <div class="head"><div class="icon" aria-hidden="true" style="background:#16a34a">⬢</div><span class="tag">Robotics</span></div>
-      <h3>Autonomous home rover</h3>
-      <div class="ps">
-        <div><span class="k">Problem</span><span class="v">Keeping an eye on the house when nobody's home.</span></div>
-        <div><span class="k">Build</span><span class="v strong">An indoor rover that patrols the home on its own.</span></div>
+    </section>
+    <section id="contact" class="panel">
+      <div class="wrap">
+        <h2>Let’s build something<span aria-hidden="true">.</span></h2>
+        <div class="links">
+          <a class="cta" href="https://linkedin.com/in/ameyarya" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn</a>
+          <a class="cta secondary" href="https://github.com/ameyarya" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+        </div>
       </div>
-      <div class="foot"><span class="stack mono">PYTHON · ROBOTICS</span>
-        <div class="actions"><a class="pill" href="https://github.com/ameyarya/autonomous-home-rover" target="_blank" rel="noopener">Code ↗</a></div></div>
-    </article>
-
-    <article class="tile proj span-2 hoverable" data-cat="software" style="animation-delay:.3s">
-      <div class="head"><div class="icon" aria-hidden="true" style="background:#0284c7">▣</div><span class="tag">Self-hosted</span></div>
-      <h3>Telegram photo vault</h3>
-      <div class="ps">
-        <div><span class="k">Problem</span><span class="v">Cloud photo storage gets expensive.</span></div>
-        <div><span class="k">Build</span><span class="v strong">Backs photos up to a private Telegram channel for free and browses them in a local Google Photos-style gallery.</span></div>
-      </div>
-      <div class="foot"><span class="stack mono">PYTHON · MIT</span>
-        <div class="actions"><a class="pill" href="https://github.com/ameyarya/telegram-photo-vault" target="_blank" rel="noopener">Code ↗</a></div></div>
-    </article>
-
-    <article class="tile proj hoverable" data-cat="hardware ai" style="animation-delay:.35s">
-      <div class="head"><div class="icon" aria-hidden="true" style="background:#7c3aed">◉</div><span class="tag">Vision</span></div>
-      <h3>AI-driven Mini-T</h3>
-      <div class="ps">
-        <div><span class="k">Build</span><span class="v strong">AI vision, navigation, and launcher control for the CyberBrick Mini-T tank.</span></div>
-      </div>
-      <div class="foot"><span class="stack mono">PYTHON · CV</span>
-        <div class="actions"><a class="pill" href="https://github.com/ameyarya/ai-driven-mini-t" target="_blank" rel="noopener">Code ↗</a></div></div>
-    </article>
-
-    <article class="tile proj hoverable" data-cat="ai software" style="animation-delay:.4s">
-      <div class="head"><div class="icon" aria-hidden="true" style="background:#dc2626">⌖</div><span class="tag">Health</span></div>
-      <h3>PosturePolice</h3>
-      <div class="ps">
-        <div><span class="k">Problem</span><span class="v">Slouching through long workdays.</span></div>
-        <div><span class="k">Build</span><span class="v strong">Watches your posture while you work.</span></div>
-      </div>
-      <div class="foot"><span class="stack mono">PYTHON</span>
-        <div class="actions"><a class="pill" href="https://github.com/ameyarya/posture-police" target="_blank" rel="noopener">Code ↗</a></div></div>
-    </article>
-
-    <article class="tile proj span-2 hoverable" data-cat="software" style="animation-delay:.45s">
-      <div class="head"><div class="icon" aria-hidden="true" style="background:#1c1917">▭</div><span class="tag">Smart home</span></div>
-      <h3>Fire TV home hub</h3>
-      <div class="ps">
-        <div><span class="k">Problem</span><span class="v">Streaming boxes are full of ads and clutter.</span></div>
-        <div><span class="k">Build</span><span class="v strong">Turns a Fire TV into a clean, ad-free home screen and local smart-home hub, with a phone web app, screensaver, photos, and a voice remote.</span></div>
-      </div>
-      <div class="foot"><span class="stack mono">JAVA · ANDROID TV</span>
-        <div class="actions"><a class="pill" href="https://github.com/ameyarya/fire-tv-home-hub" target="_blank" rel="noopener">Code ↗</a></div></div>
-    </article>
-
-    <article class="tile proj hoverable" data-cat="hardware" style="animation-delay:.5s">
-      <div class="head"><div class="icon" aria-hidden="true" style="background:#ea580c">≡</div><span class="tag">Firmware</span></div>
-      <h3>Speed reader</h3>
-      <div class="ps">
-        <div><span class="k">Build</span><span class="v strong">Pocket RSVP speed-reading firmware for the M5StickS3.</span></div>
-      </div>
-      <div class="foot"><span class="stack mono">C++ · ESP32</span>
-        <div class="actions"><a class="pill" href="https://github.com/ameyarya/speed-reader" target="_blank" rel="noopener">Code ↗</a></div></div>
-    </article>
-
-    <article class="tile proj hoverable" data-cat="hardware" style="animation-delay:.55s">
-      <div class="head"><div class="icon" aria-hidden="true" style="background:#db2777">✿</div><span class="tag">3D printing</span></div>
-      <h3>Rangoli Gridfinity</h3>
-      <div class="ps">
-        <div><span class="k">Build</span><span class="v strong">Rangoli designs on the Gridfinity storage system.</span></div>
-      </div>
-      <div class="foot"><span class="stack mono">CAD · MIT</span>
-        <div class="actions"><a class="pill" href="https://github.com/ameyarya/rangoli-gridfinity" target="_blank" rel="noopener">Code ↗</a></div></div>
-    </article>
-
-    <article class="tile proj span-2 hoverable" data-cat="software" style="animation-delay:.6s">
-      <div class="head"><div class="icon" aria-hidden="true" style="background:#0d9488">◎</div><span class="tag">Real-time</span></div>
-      <h3>Covey Town chat</h3>
-      <div class="ps">
-        <div><span class="k">Problem</span><span class="v">Players in a multiplayer world had no way to talk.</span></div>
-        <div><span class="k">Build</span><span class="v strong">Public and private chat with proximity detection on a 2D map.</span></div>
-      </div>
-      <div class="foot"><span class="stack mono">TYPESCRIPT · SOCKET.IO</span>
-        <div class="actions"><a class="pill" href="https://hardcore-minsky-b004d2.netlify.app/" target="_blank" rel="noopener">Live ↗</a><a class="pill" href="https://github.com/ameyarya/covey-town" target="_blank" rel="noopener">Code ↗</a></div></div>
-    </article>
-
-    <article class="tile proj hoverable" data-cat="ai software" style="animation-delay:.65s">
-      <div class="head"><div class="icon" aria-hidden="true" style="background:#4f46e5">✉</div><span class="tag">ML</span></div>
-      <h3>Spam filter</h3>
-      <div class="ps">
-        <div><span class="k">Build</span><span class="v strong">Naive Bayes classifier trained on 10K emails, 97.69% accurate.</span></div>
-      </div>
-      <div class="foot"><span class="stack mono">PYTHON</span>
-        <div class="actions"><a class="pill" href="https://github.com/ameyarya/spam-filter" target="_blank" rel="noopener">Code ↗</a></div></div>
-    </article>
-
-    <article class="tile proj hoverable" data-cat="software" style="animation-delay:.7s">
-      <div class="head"><div class="icon" aria-hidden="true" style="background:#b91c1c">✚</div><span class="tag">Shipped</span></div>
-      <h3>Medician</h3>
-      <div class="ps">
-        <div><span class="k">Build</span><span class="v strong">Android app for appointments, reminders, and nearby doctors. Published on the Play Store.</span></div>
-      </div>
-      <div class="foot"><span class="stack mono">ANDROID · FIREBASE</span>
-        <div class="actions"><a class="pill" href="https://github.com/ameyarya/medician" target="_blank" rel="noopener">Code ↗</a></div></div>
-    </article>
-
-    <article class="tile proj span-2 hoverable" data-cat="software" style="animation-delay:.75s">
-      <div class="head"><div class="icon" aria-hidden="true" style="background:#0369a1">⌕</div><span class="tag">Hackathon winner</span></div>
-      <h3>Scout extension</h3>
-      <div class="ps">
-        <div><span class="k">Problem</span><span class="v">Engineers kept switching tools to check deployments and route bugs.</span></div>
-        <div><span class="k">Build</span><span class="v strong">A Chrome extension with deployment info, DOM highlighting, autofill, and JIRA routing. Won Best Tech Project.</span></div>
-      </div>
-      <div class="foot"><span class="stack mono">JAVASCRIPT</span></div>
-    </article>
-
-    <!-- Work -->
-    <div class="section-label" id="work"><div><h2>Day job</h2><p>Building at scale for hundreds of millions of people.</p></div></div>
-
-    <div class="tile span-2" style="animation-delay:.8s">
-      <span class="eyebrow">Experience</span>
-      <ul class="tl">
-        <li><div>Snapchat<div class="sub">Senior Software Engineer · Ads</div></div><span class="yr mono">2025 —</span></li>
-        <li><div>LinkedIn<div class="sub">Senior Software Engineer · Flagship app, frameworks, observability</div></div><span class="yr mono">2022 – 25</span></li>
-        <li><div>Tata Consultancy Services<div class="sub">Software Engineer</div></div><span class="yr mono">2016 – 19</span></li>
-      </ul>
-    </div>
-
-    <div class="tile span-2" style="animation-delay:.85s">
-      <span class="eyebrow">Education</span>
-      <ul class="tl">
-        <li><div>Northeastern University<div class="sub">M.S. Computer Science · Boston</div></div><span class="yr mono">2019 – 21</span></li>
-        <li><div>Samrat Ashok Technological Institute<div class="sub">B.E. Computer Science · India</div></div><span class="yr mono">2011 – 15</span></li>
-      </ul>
-    </div>
-
-    <div class="tile contact span-4" style="animation-delay:.9s">
-      <h3>Got a hard problem? <em>Let's build.</em></h3>
-      <div class="links">
-        <a class="pill" href="https://linkedin.com/in/ameyarya" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a class="pill" href="https://github.com/ameyarya" target="_blank" rel="noopener">GitHub ↗</a>
-      </div>
-    </div>
-
+    </section>
   </main>
-
-  <footer>© <span id="yr"></span> Amey Arya · Built by hand in HTML and CSS</footer>
-</div>
-
-<script>
-  document.getElementById('yr').textContent = new Date().getFullYear();
-
-  const root = document.documentElement;
-  try { const t = localStorage.getItem('theme'); if (t) root.dataset.theme = t; } catch (e) {}
-  document.getElementById('theme').addEventListener('click', () => {
-    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-    root.dataset.theme = dark ? 'light' : 'dark';
-    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
-  });
-
-  const buttons = document.querySelectorAll('.filters .pill');
-  const projects = document.querySelectorAll('.proj');
-  buttons.forEach(b => b.addEventListener('click', () => {
-    buttons.forEach(x => x.setAttribute('aria-pressed', x === b));
-    const f = b.dataset.f;
-    projects.forEach(p => p.classList.toggle('hidden', f !== 'all' && !p.dataset.cat.split(' ').includes(f)));
-  }));
-</script>
+  <footer class="wrap">
+    <span>© <span id="yr">2026</span> Amey Arya</span>
+    <span>Project images are concept renders.</span>
+    <a href="#top">Back to top</a>
+  </footer>
+  <dialog aria-labelledby="dialog-title">
+    <form method="dialog"><button aria-label="Close details" autofocus><svg aria-hidden="true"><use href="#plus"/></svg></button></form>
+    <div class="preview"></div>
+    <div class="story">
+      <div class="stack"></div>
+      <h2 id="dialog-title"></h2>
+      <p></p>
+      <div class="links"></div>
+    </div>
+  </dialog>
 </body>
 </html>

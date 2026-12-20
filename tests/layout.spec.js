@@ -59,7 +59,7 @@ for (const width of WIDTHS) {
 }
 
 test.describe('grid columns', () => {
-  const cases = [[375, 1], [700, 2], [1200, 4]];
+  const cases = [[375, 1], [700, 2], [1200, 3]];
   for (const [width, cols] of cases) {
     test(`${width}px lays out ${cols} column(s)`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
