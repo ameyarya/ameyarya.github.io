@@ -121,7 +121,7 @@ sup { font-size: .94rem; vertical-align: top; display: inline-block; margin: .42
 .row .ps h3 { font-size: 1.2rem }
 .row .ps p { margin-top: 4px }
 .row .foot { width: 30%; flex-shrink: 0 }
-.hidden, html:not(.js) :is(.detail, #theme, .filters, #featured svg) { display: none }
+.proj.hidden, html:not(.js) :is(.detail, #theme, .filters, #featured svg) { display: none }
 
 /* Experience and contact */
 .work { padding-block: 76px 88px }
